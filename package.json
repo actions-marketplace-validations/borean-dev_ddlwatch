@@ -1,0 +1,18 @@
+{
+  "name": "ddlwatch",
+  "version": "1.0.0",
+  "description": "Catch table-locking PostgreSQL migrations in CI with safe expand-and-contract rewrites and MCP.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://ddlwatch.borean.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/borean-dev/ddlwatch.git"
+  },
+  "bin": {
+    "ddlwatch": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun test"
+  }
+}

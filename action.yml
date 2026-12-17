@@ -1,0 +1,44 @@
+name: DDLWatch Postgres Migration Gate
+author: Borea
+description: Analyze PostgreSQL migrations for blocking locks and annotate risky statements before merge.
+branding: { icon: database, color: blue }
+inputs:
+  files:
+    description: SQL paths or Bash globs, one per line, relative to the checked-out repository
+    default: 'migrations/**/*.sql'
+  pg:
+    description: PostgreSQL major version (14–17)
+    default: '16'
+  policy:
+    description: Optional runner policy JSON path
+    default: ''
+  fail-on:
+    description: Override policy threshold (high, medium or low)
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: '1.3.13'
+    - shell: bash
+      env:
+        PATTERNS: ${{ inputs.files }}
+        PG: ${{ inputs.pg }}
+        POLICY: ${{ inputs.policy }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set -euo pipefail
+        shopt -s globstar nullglob
+        files=()
+        IFS=$'\n'
+        while read -r pattern; do
+          [[ -n "$pattern" ]] || continue
+          for file in $pattern; do
+            [[ -f "$file" ]] && files+=("$file")
+          done
+        done <<< "$PATTERNS"
+        args=(--format github --pg "$PG")
+        if [[ -n "$POLICY" ]]; then args+=(--policy "$POLICY"); fi
+        if [[ -n "$FAIL_ON" ]]; then args+=(--fail-on "$FAIL_ON"); fi
+        bun "$GITHUB_ACTION_PATH/src/cli.ts" check "${args[@]}" -- "${files[@]}"
