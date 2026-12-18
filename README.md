@@ -34,6 +34,12 @@ Run over stdio (`ddlwatch mcp` or via the `.mcpb` Desktop Extension in Releases)
 - `analyze_pg_migration` — analyzes SQL migration text for lock hazards, blocked queries, and safe rewrites.
 - `rewrite_pg_migration` — returns safe zero-downtime expand-and-contract migration steps.
 
+### Glama MCP Directory
+
+[![DDLWatch MCP server](https://glama.ai/mcp/servers/borean-dev/ddlwatch/badges/score.svg)](https://glama.ai/mcp/servers/borean-dev/ddlwatch)
+
+View [DDLWatch on Glama](https://glama.ai/mcp/servers/borean-dev/ddlwatch) to browse available tools, check its quality score, or test the server online with [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## License
 
 MIT — © 2026 [Borea](https://borean.dev)
